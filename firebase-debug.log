@@ -1,0 +1,89 @@
+[debug] [2026-02-26T17:54:06.983Z] ----------------------------------------------------------------------
+[debug] [2026-02-26T17:54:06.985Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\pranj\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init functions
+[debug] [2026-02-26T17:54:06.986Z] CLI Version:   15.7.0
+[debug] [2026-02-26T17:54:06.986Z] Platform:      win32
+[debug] [2026-02-26T17:54:06.986Z] Node Version:  v24.11.1
+[debug] [2026-02-26T17:54:06.986Z] Time:          Thu Feb 26 2026 23:24:06 GMT+0530 (India Standard Time)
+[debug] [2026-02-26T17:54:06.986Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\pranj\OneDrive\Desktop\AI_Bureaucracy_Website
+
+Before we get started, keep in mind:
+
+  * You are initializing within an existing Firebase project directory
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2026-02-26T17:54:23.684Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-26T17:54:23.684Z] > authorizing via signed-in user (pranjalirm1976@gmail.com)
+[debug] [2026-02-26T17:54:23.685Z] Checked if tokens are valid: true, expires at: 1772131913551
+[debug] [2026-02-26T17:54:23.686Z] Checked if tokens are valid: true, expires at: 1772131913551
+[debug] [2026-02-26T17:54:23.689Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/satya-setu-ai [none]
+[debug] [2026-02-26T17:54:24.315Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/satya-setu-ai 200
+[debug] [2026-02-26T17:54:24.315Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/satya-setu-ai {"projectId":"satya-setu-ai","projectNumber":"875711830326","displayName":"satya-setu-ai","name":"projects/satya-setu-ai","resources":{"hostingSite":"satya-setu-ai"},"state":"ACTIVE","etag":"1_ec450c67-37e5-473d-9415-f0a3f65e27a6"}
+[info] i  Using project satya-setu-ai (satya-setu-ai) . 
+[info] 
+=== Functions Setup
+[debug] [2026-02-26T17:54:24.331Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-26T17:54:24.331Z] > authorizing via signed-in user (pranjalirm1976@gmail.com)
+[debug] [2026-02-26T17:54:24.331Z] [iam] checking project satya-setu-ai for permissions ["firebase.projects.get"]
+[debug] [2026-02-26T17:54:24.331Z] Checked if tokens are valid: true, expires at: 1772131913551
+[debug] [2026-02-26T17:54:24.332Z] Checked if tokens are valid: true, expires at: 1772131913551
+[debug] [2026-02-26T17:54:24.332Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/satya-setu-ai:testIamPermissions [none]
+[debug] [2026-02-26T17:54:24.332Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/satya-setu-ai:testIamPermissions  x-goog-user-project=satya-setu-ai
+[debug] [2026-02-26T17:54:24.332Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/satya-setu-ai:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-02-26T17:54:25.710Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/satya-setu-ai:testIamPermissions 200
+[debug] [2026-02-26T17:54:25.710Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/satya-setu-ai:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-02-26T17:54:25.711Z] Checked if tokens are valid: true, expires at: 1772131913551
+[debug] [2026-02-26T17:54:25.712Z] Checked if tokens are valid: true, expires at: 1772131913551
+[debug] [2026-02-26T17:54:25.712Z] Checked if tokens are valid: true, expires at: 1772131913551
+[debug] [2026-02-26T17:54:25.712Z] Checked if tokens are valid: true, expires at: 1772131913551
+[debug] [2026-02-26T17:54:25.712Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/cloudfunctions.googleapis.com [none]
+[debug] [2026-02-26T17:54:25.713Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/cloudfunctions.googleapis.com  x-goog-user-project=satya-setu-ai
+[debug] [2026-02-26T17:54:25.715Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/runtimeconfig.googleapis.com [none]
+[debug] [2026-02-26T17:54:25.715Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/runtimeconfig.googleapis.com  x-goog-user-project=satya-setu-ai
+[debug] [2026-02-26T17:54:27.493Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/runtimeconfig.googleapis.com 200
+[debug] [2026-02-26T17:54:27.493Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/runtimeconfig.googleapis.com [omitted]
+[debug] [2026-02-26T17:54:27.784Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/cloudfunctions.googleapis.com 200
+[debug] [2026-02-26T17:54:27.785Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/cloudfunctions.googleapis.com [omitted]
+[debug] [2026-02-26T17:54:27.786Z] Checked if tokens are valid: true, expires at: 1772131913551
+[debug] [2026-02-26T17:54:27.786Z] Checked if tokens are valid: true, expires at: 1772131913551
+[debug] [2026-02-26T17:54:27.786Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/cloudfunctions.googleapis.com:enable [none]
+[debug] [2026-02-26T17:54:27.787Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/cloudfunctions.googleapis.com:enable  x-goog-user-project=satya-setu-ai
+[debug] [2026-02-26T17:54:29.685Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/cloudfunctions.googleapis.com:enable 200
+[debug] [2026-02-26T17:54:29.686Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/satya-setu-ai/services/cloudfunctions.googleapis.com:enable [omitted]
+[info] Let's create a new codebase for your functions.
+[info] A directory corresponding to the codebase will be created in your project
+[info] with sample code pre-configured.
+
+[info] See https://firebase.google.com/docs/functions/organize-functions for
+[info] more information on organizing your functions using codebases.
+
+[info] Functions can be deployed with firebase deploy.
+
+[debug] [2026-02-26T17:54:42.742Z] ExitPromptError: User force closed the prompt with SIGINT
+    at Interface.sigint (C:\Users\pranj\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\@inquirer\core\dist\commonjs\lib\create-prompt.js:101:37)
+    at Interface.emit (node:events:508:28)
+    at [_ttyWrite] [as _ttyWrite] (node:internal/readline/interface:1317:18)
+    at ReadStream.onkeypress (node:internal/readline/interface:284:20)
+    at ReadStream.emit (node:events:520:35)
+    at emitKeys (node:internal/readline/utils:371:14)
+    at emitKeys.next (<anonymous>)
+    at ReadStream.onData (node:internal/readline/emitKeypressEvents:64:36)
+    at ReadStream.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+[error] 
+[error] Error: An unexpected error has occurred.

@@ -1,0 +1,972 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SatyaSetu AI - Bridging Truth and Governance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="container">
+    <div class="logo">🏛️ SatyaSetu AI</div>
+    <div class="nav-center">
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#tools">Tools</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+    <div class="nav-auth">
+      <button id="googleSignInBtn" class="auth-btn" title="Sign in with Google">
+        <span>� Sign In with Google</span>
+      </button>
+      <div id="userProfile" class="user-profile" style="display: none;">
+        <img id="userPhoto" alt="User" class="user-photo">
+        <div class="user-info">
+          <div id="userName" class="user-name"></div>
+          <button id="signOutBtn" class="sign-out-btn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+    <div class="theme-toggle">
+      <button id="themeBtn" onclick="toggleDarkMode()" title="Dark/Light Mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION - FULL SCREEN ISOMETRIC SMART CITY -->
+<header id="home" class="hero hero-fullscreen">
+  <svg class="isometric-cityscape" viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <!-- Definitions -->
+    <defs>
+      <linearGradient id="heroGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#6a52b8;stop-opacity:1" />
+        <stop offset="30%" style="stop-color:#7363d4;stop-opacity:1" />
+        <stop offset="70%" style="stop-color:#3a8f9e;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#1a6f7f;stop-opacity:1" />
+      </linearGradient>
+      <filter id="glow" filterUnits="userSpaceOnUse">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.5"/>
+        <feMerge>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <filter id="glowBright" filterUnits="userSpaceOnUse">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.5"/>
+        <feMerge>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <filter id="shadowFilter">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1"/>
+      </filter>
+      <radialGradient id="domeShadow" cx="50%" cy="40%">
+        <stop offset="0%" style="stop-color:#ffaa44;stop-opacity:0.6" />
+        <stop offset="100%" style="stop-color:#ff6600;stop-opacity:0" />
+      </radialGradient>
+    </defs>
+    
+    <!-- Background with gradient -->
+    <rect width="1400" height="900" fill="url(#heroGradient)"/>
+    
+    <!-- Ground Grid Pattern - More Visible -->
+    <g opacity="0.25" stroke="#00ffff">
+      <line x1="0" y1="550" x2="1400" y2="550" stroke-width="1"/>
+      <line x1="0" y1="580" x2="1400" y2="580" stroke-width="0.8"/>
+      <line x1="0" y1="610" x2="1400" y2="610" stroke-width="0.8"/>
+      <line x1="0" y1="640" x2="1400" y2="640" stroke-width="0.8"/>
+      <line x1="0" y1="670" x2="1400" y2="670" stroke-width="0.8"/>
+      <line x1="0" y1="700" x2="1400" y2="700" stroke-width="0.8"/>
+      
+      <!-- Diagonal perspective lines -->
+      <line x1="100" y1="400" x2="250" y2="700" stroke-width="0.6"/>
+      <line x1="200" y1="400" x2="380" y2="700" stroke-width="0.6"/>
+      <line x1="320" y1="400" x2="520" y2="700" stroke-width="0.6"/>
+      <line x1="450" y1="400" x2="680" y2="700" stroke-width="0.6"/>
+      <line x1="600" y1="400" x2="850" y2="700" stroke-width="0.6"/>
+      <line x1="750" y1="400" x2="1020" y2="700" stroke-width="0.6"/>
+      <line x1="900" y1="400" x2="1180" y2="700" stroke-width="0.6"/>
+      <line x1="1050" y1="400" x2="1300" y2="700" stroke-width="0.6"/>
+    </g>
+    
+    <!-- Floating Particle Lights -->
+    <g opacity="0.7">
+      <circle cx="120" cy="250" r="1.5" fill="#00ffff" filter="url(#glow)"/>
+      <circle cx="380" cy="200" r="1" fill="#00ffff" filter="url(#glow)"/>
+      <circle cx="1050" cy="280" r="1.2" fill="#00ffff" filter="url(#glow)"/>
+      <circle cx="1250" cy="220" r="1.5" fill="#00ffff" filter="url(#glow)"/>
+      <circle cx="650" cy="150" r="0.8" fill="#00ffff" filter="url(#glow)"/>
+      <circle cx="250" cy="300" r="1" fill="#00ffff" filter="url(#glow)"/>
+    </g>
+    
+    <!-- BACKGROUND & DISTANT BUILDINGS FOR DEPTH -->
+    <g opacity="0.4">
+      <!-- Back left tower -->
+      <path d="M 180 720 L 130 680 L 130 480 L 180 520 Z" fill="#2d2870"/>
+      <path d="M 180 720 L 230 720 L 230 520 L 180 520 Z" fill="#3d4a8f"/>
+      <rect x="145" y="580" width="6" height="6" fill="#4da6ff" opacity="0.4"/>
+      <rect x="165" y="580" width="6" height="6" fill="#4da6ff" opacity="0.4"/>
+      <rect x="145" y="620" width="6" height="6" fill="#4da6ff" opacity="0.3"/>
+      <rect x="165" y="620" width="6" height="6" fill="#4da6ff" opacity="0.3"/>
+    </g>
+    
+    <!-- LEFT FOREGROUND TOWER (Tall Building Left) -->
+    <g class="building-left">
+      <!-- Structure - 3 isometric faces LEFT -->
+      <path d="M 250 720 L 150 670 L 150 320 L 250 370 Z" fill="#1f1a50" opacity="0.95"/>
+      <path d="M 250 720 L 350 720 L 350 370 L 250 370 Z" fill="#4562c4" opacity="0.98"/>
+      <path d="M 150 320 L 250 370 L 350 320 L 250 270 Z" fill="#00d9ff" opacity="0.9" filter="url(#glowBright)"/>
+      
+      <!-- Top antenna -->
+      <rect x="230" y="230" width="40" height="50" rx="5" fill="#2c3a7f" opacity="0.9"/>
+      <path d="M 250 230 L 243 185 L 257 185 Z" fill="#00ffff" opacity="1" filter="url(#glowBright)"/>
+      <circle cx="250" cy="215" r="25" fill="#00ffff" opacity="0.25" filter="url(#glowBright)"/>
+      
+      <!-- Windows Grid - 4x5 -->
+      <g filter="url(#glow)">
+        <rect x="170" y="420" width="16" height="16" fill="#00ffff" opacity="0.9"/>
+        <rect x="205" y="420" width="16" height="16" fill="#00ffff" opacity="0.9"/>
+        <rect x="240" y="420" width="16" height="16" fill="#00ffff" opacity="0.9"/>
+        <rect x="275" y="420" width="16" height="16" fill="#00ffff" opacity="0.9"/>
+        
+        <rect x="170" y="465" width="16" height="16" fill="#00ffff" opacity="0.85"/>
+        <rect x="205" y="465" width="16" height="16" fill="#00ffff" opacity="0.85"/>
+        <rect x="240" y="465" width="16" height="16" fill="#00ffff" opacity="0.85"/>
+        <rect x="275" y="465" width="16" height="16" fill="#00ffff" opacity="0.85"/>
+        
+        <rect x="170" y="510" width="16" height="16" fill="#00ffff" opacity="0.8"/>
+        <rect x="205" y="510" width="16" height="16" fill="#00ffff" opacity="0.8"/>
+        <rect x="240" y="510" width="16" height="16" fill="#00ffff" opacity="0.8"/>
+        <rect x="275" y="510" width="16" height="16" fill="#00ffff" opacity="0.8"/>
+        
+        <rect x="170" y="555" width="16" height="16" fill="#00ffff" opacity="0.75"/>
+        <rect x="205" y="555" width="16" height="16" fill="#00ffff" opacity="0.75"/>
+        <rect x="240" y="555" width="16" height="16" fill="#00ffff" opacity="0.75"/>
+        <rect x="275" y="555" width="16" height="16" fill="#00ffff" opacity="0.75"/>
+        
+        <rect x="170" y="600" width="16" height="16" fill="#00ffff" opacity="0.7"/>
+        <rect x="205" y="600" width="16" height="16" fill="#00ffff" opacity="0.7"/>
+        <rect x="240" y="600" width="16" height="16" fill="#00ffff" opacity="0.7"/>
+        <rect x="275" y="600" width="16" height="16" fill="#00ffff" opacity="0.7"/>
+      </g>
+    </g>
+    
+    <!-- CENTER PARLIAMENT DOME BUILDING (LANDMARK) -->
+    <g class="central-tower">
+      <!-- Main Tower Structure -->
+      <path d="M 700 720 L 580 660 L 580 200 L 700 260 Z" fill="#1f1a50" opacity="0.97"/>
+      <path d="M 700 720 L 820 660 L 820 200 L 700 260 Z" fill="#4562c4" opacity="1"/>
+      <path d="M 580 200 L 700 260 L 820 200 L 700 140 Z" fill="#0f9cc9" opacity="0.95" filter="url(#glow)"/>
+      
+      <!-- Base Platform -->
+      <path d="M 550 735 L 400 650 L 950 650 L 800 735 Z" fill="#1f1a50" opacity="0.75"/>
+      
+      <!-- DOME - Enhanced Orange -->
+      <circle cx="700" cy="100" r="80" fill="#ff7722" opacity="1" filter="url(#glowBright)"/>
+      <circle cx="700" cy="100" r="70" fill="#ff8833" opacity="0.98"/>
+      <circle cx="700" cy="100" r="60" fill="#ff9944" opacity="0.95"/>
+      
+      <!-- Dome shadow/depth -->
+      <ellipse cx="700" cy="115" rx="75" ry="25" fill="#dd5500" opacity="0.3"/>
+      
+      <!-- Radial glow around dome -->
+      <circle cx="700" cy="100" r="95" fill="url(#domeShadow)" opacity="0.6"/>
+      
+      <!-- Central Spire - Bright Cyan -->
+      <g filter="url(#glowBright)">
+        <line x1="700" y1="20" x2="700" y2="180" stroke="#00ffff" stroke-width="12" opacity="0.98"/>
+        <path d="M 700 20 L 690 -15 L 710 -15 Z" fill="#00ffff" opacity="1"/>
+        <circle cx="700" cy="100" r="40" fill="#00ffff" opacity="0.2"/>
+      </g>
+      
+      <!-- Tower Windows - Dense Grid 5x5 -->
+      <g filter="url(#glow)">
+        <rect x="610" y="320" width="18" height="18" fill="#00ffff" opacity="0.95"/>
+        <rect x="655" y="320" width="18" height="18" fill="#00ffff" opacity="0.95"/>
+        <rect x="700" y="320" width="18" height="18" fill="#00ffff" opacity="0.95"/>
+        <rect x="745" y="320" width="18" height="18" fill="#00ffff" opacity="0.95"/>
+        <rect x="790" y="320" width="18" height="18" fill="#00ffff" opacity="0.95"/>
+        
+        <rect x="610" y="375" width="18" height="18" fill="#00ffff" opacity="0.9"/>
+        <rect x="655" y="375" width="18" height="18" fill="#00ffff" opacity="0.9"/>
+        <rect x="700" y="375" width="18" height="18" fill="#00ffff" opacity="0.9"/>
+        <rect x="745" y="375" width="18" height="18" fill="#00ffff" opacity="0.9"/>
+        <rect x="790" y="375" width="18" height="18" fill="#00ffff" opacity="0.9"/>
+        
+        <rect x="610" y="430" width="18" height="18" fill="#00ffff" opacity="0.85"/>
+        <rect x="655" y="430" width="18" height="18" fill="#00ffff" opacity="0.85"/>
+        <rect x="700" y="430" width="18" height="18" fill="#00ffff" opacity="0.85"/>
+        <rect x="745" y="430" width="18" height="18" fill="#00ffff" opacity="0.85"/>
+        <rect x="790" y="430" width="18" height="18" fill="#00ffff" opacity="0.85"/>
+        
+        <rect x="610" y="485" width="18" height="18" fill="#00ffff" opacity="0.8"/>
+        <rect x="655" y="485" width="18" height="18" fill="#00ffff" opacity="0.8"/>
+        <rect x="700" y="485" width="18" height="18" fill="#00ffff" opacity="0.8"/>
+        <rect x="745" y="485" width="18" height="18" fill="#00ffff" opacity="0.8"/>
+        <rect x="790" y="485" width="18" height="18" fill="#00ffff" opacity="0.8"/>
+        
+        <rect x="610" y="540" width="18" height="18" fill="#00ffff" opacity="0.75"/>
+        <rect x="655" y="540" width="18" height="18" fill="#00ffff" opacity="0.75"/>
+        <rect x="700" y="540" width="18" height="18" fill="#00ffff" opacity="0.75"/>
+        <rect x="745" y="540" width="18" height="18" fill="#00ffff" opacity="0.75"/>
+        <rect x="790" y="540" width="18" height="18" fill="#00ffff" opacity="0.75"/>
+      </g>
+    </g>
+    
+    <!-- ELEGANT SUSPENSION BRIDGE (Right) -->
+    <g class="bridge">
+      <!-- Main curved cables with proper spacing for elegance -->
+      <path d="M 850 500 Q 1000 220 1120 500" stroke="#00ffff" stroke-width="14" fill="none" opacity="0.95" stroke-linecap="round" filter="url(#glowBright)"/>
+      <path d="M 850 500 Q 1000 250 1120 500" stroke="#00ffff" stroke-width="8" fill="none" opacity="0.75" stroke-linecap="round"/>
+      <path d="M 850 500 Q 1000 280 1120 500" stroke="#00ffff" stroke-width="4" fill="none" opacity="0.5"/>
+      
+      <!-- Vertical suspension cables (tower supports) -->
+      <g stroke="#2a5f8f" stroke-width="3.5" opacity="0.9">
+        <line x1="900" y1="480" x2="900" y2="580"/>
+        <line x1="975" y1="310" x2="975" y2="580"/>
+        <line x1="1050" y1="260" x2="1050" y2="580"/>
+        <line x1="1120" y1="310" x2="1120" y2="580"/>
+      </g>
+      
+      <!-- Bridge deck -->
+      <rect x="850" y="580" width="270" height="28" fill="#1a5a7a" opacity="0.85"/>
+      <path d="M 850 580 L 1120 580 L 1135 620 L 835 620 Z" fill="#2a8fb5" opacity="0.7" filter="url(#glow)"/>
+      
+      <!-- Deck lighting -->
+      <line x1="860" y1="586" x2="1110" y2="586" stroke="#00ffff" stroke-width="2.5" opacity="0.7" filter="url(#glow)"/>
+    </g>
+    
+    <!-- RIGHT FOREGROUND TOWER (Tall Building Right) -->
+    <g class="building-right">
+      <!-- Structure - 3 isometric faces RIGHT -->
+      <path d="M 1150 720 L 1050 670 L 1050 320 L 1150 370 Z" fill="#1f1a50" opacity="0.92"/>
+      <path d="M 1150 720 L 1250 720 L 1250 370 L 1150 370 Z" fill="#4562c4" opacity="0.96"/>
+      <path d="M 1050 320 L 1150 370 L 1250 320 L 1150 270 Z" fill="#00d9ff" opacity="0.88" filter="url(#glowBright)"/>
+      
+      <!-- Top antenna -->
+      <rect x="1130" y="230" width="40" height="50" rx="5" fill="#2c3a7f" opacity="0.9"/>
+      <path d="M 1150 230 L 1143 185 L 1157 185 Z" fill="#00ffff" opacity="1" filter="url(#glowBright)"/>
+      <circle cx="1150" cy="215" r="25" fill="#00ffff" opacity="0.25" filter="url(#glowBright)"/>
+      
+      <!-- Windows Grid - 4x5 -->
+      <g filter="url(#glow)">
+        <rect x="1070" y="420" width="16" height="16" fill="#00ffff" opacity="0.9"/>
+        <rect x="1105" y="420" width="16" height="16" fill="#00ffff" opacity="0.9"/>
+        <rect x="1140" y="420" width="16" height="16" fill="#00ffff" opacity="0.9"/>
+        <rect x="1175" y="420" width="16" height="16" fill="#00ffff" opacity="0.9"/>
+        
+        <rect x="1070" y="465" width="16" height="16" fill="#00ffff" opacity="0.85"/>
+        <rect x="1105" y="465" width="16" height="16" fill="#00ffff" opacity="0.85"/>
+        <rect x="1140" y="465" width="16" height="16" fill="#00ffff" opacity="0.85"/>
+        <rect x="1175" y="465" width="16" height="16" fill="#00ffff" opacity="0.85"/>
+        
+        <rect x="1070" y="510" width="16" height="16" fill="#00ffff" opacity="0.8"/>
+        <rect x="1105" y="510" width="16" height="16" fill="#00ffff" opacity="0.8"/>
+        <rect x="1140" y="510" width="16" height="16" fill="#00ffff" opacity="0.8"/>
+        <rect x="1175" y="510" width="16" height="16" fill="#00ffff" opacity="0.8"/>
+        
+        <rect x="1070" y="555" width="16" height="16" fill="#00ffff" opacity="0.75"/>
+        <rect x="1105" y="555" width="16" height="16" fill="#00ffff" opacity="0.75"/>
+        <rect x="1140" y="555" width="16" height="16" fill="#00ffff" opacity="0.75"/>
+        <rect x="1175" y="555" width="16" height="16" fill="#00ffff" opacity="0.75"/>
+        
+        <rect x="1070" y="600" width="16" height="16" fill="#00ffff" opacity="0.7"/>
+        <rect x="1105" y="600" width="16" height="16" fill="#00ffff" opacity="0.7"/>
+        <rect x="1140" y="600" width="16" height="16" fill="#00ffff" opacity="0.7"/>
+        <rect x="1175" y="600" width="16" height="16" fill="#00ffff" opacity="0.7"/>
+      </g>
+    </g>
+    
+    <!-- FOREGROUND MID-LEVEL BUILDINGS for Depth -->
+    <!-- Left mid-building -->
+    <g opacity="0.85">
+      <path d="M 430 730 L 350 690 L 350 500 L 430 540 Z" fill="#2d2870" opacity="0.88"/>
+      <path d="M 430 730 L 510 730 L 510 540 L 430 540 Z" fill="#3d4a9f" opacity="0.92"/>
+      <path d="M 350 500 L 430 540 L 510 500 L 430 460 Z" fill="#1a8fa8" opacity="0.8" filter="url(#glow)"/>
+      <rect x="370" y="580" width="14" height="14" fill="#00ffff" opacity="0.7" filter="url(#glow)"/>
+      <rect x="400" y="580" width="14" height="14" fill="#00ffff" opacity="0.7" filter="url(#glow)"/>
+      <rect x="370" y="620" width="14" height="14" fill="#00ffff" opacity="0.6"/>
+      <rect x="400" y="620" width="14" height="14" fill="#00ffff" opacity="0.6"/>
+    </g>
+    
+    <!-- Right mid-building -->
+    <g opacity="0.85">
+      <path d="M 970 730 L 890 690 L 890 500 L 970 540 Z" fill="#2d2870" opacity="0.88"/>
+      <path d="M 970 730 L 1050 730 L 1050 540 L 970 540 Z" fill="#3d4a9f" opacity="0.92"/>
+      <path d="M 890 500 L 970 540 L 1050 500 L 970 460 Z" fill="#1a8fa8" opacity="0.8" filter="url(#glow)"/>
+      <rect x="910" y="580" width="14" height="14" fill="#00ffff" opacity="0.7" filter="url(#glow)"/>
+      <rect x="940" y="580" width="14" height="14" fill="#00ffff" opacity="0.7" filter="url(#glow)"/>
+      <rect x="910" y="620" width="14" height="14" fill="#00ffff" opacity="0.6"/>
+      <rect x="940" y="620" width="14" height="14" fill="#00ffff" opacity="0.6"/>
+    </g>
+  </svg>
+  
+  <!-- Content Overlay -->
+  <div class="hero-overlay-content">
+    <h1 class="hero-title-overlay">SatyaSetu AI</h1>
+    <p class="subtitle-overlay">IN Bridging Truth and Governance with AI</p>
+    <p class="desc-overlay">Make government information understandable, verified, and accessible for every citizen</p>
+    <a href="#tools" class="btn btn-primary hero-btn-overlay">TRY NOW</a>
+  </div>
+</header>
+
+<!-- PROBLEM & SOLUTION -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2">
+      <div class="problem-illustration">
+        <svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+          <!-- Document with confused marks -->
+          <rect x="30" y="20" width="140" height="180" fill="#f0f4ff" stroke="#4f46e5" stroke-width="2" rx="5"/>
+          <!-- Lines (text) -->
+          <line x1="50" y1="50" x2="150" y2="50" stroke="#4f46e5" stroke-width="2"/>
+          <line x1="50" y1="70" x2="140" y2="70" stroke="#4f46e5" stroke-width="2"/>
+          <line x1="50" y1="90" x2="145" y2="90" stroke="#4f46e5" stroke-width="2"/>
+          <line x1="50" y1="110" x2="135" y2="110" stroke="#4f46e5" stroke-width="2"/>
+          <line x1="50" y1="130" x2="150" y2="130" stroke="#4f46e5" stroke-width="2"/>
+          <line x1="50" y1="150" x2="140" y2="150" stroke="#4f46e5" stroke-width="2"/>
+          <line x1="50" y1="170" x2="130" y2="170" stroke="#4f46e5" stroke-width="2"/>
+          <!-- Question marks -->
+          <text x="120" y="200" font-size="36" fill="#ff6b35" opacity="0.8">???</text>
+        </svg>
+        <h2>❌ The Problem</h2>
+        <ul>
+          <li>Complex legal language confuses citizens</li>
+          <li>Fake news and misinformation spread rapidly</li>
+          <li>Language barriers prevent access</li>
+          <li>No verified source guarantee</li>
+          <li>Awareness gap in rural areas</li>
+        </ul>
+      </div>
+      <div class="solution-illustration">
+        <svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+          <!-- Robot/AI -->
+          <rect x="60" y="20" width="80" height="100" fill="#4f46e5" opacity="0.8" rx="8"/>
+          <!-- Head -->
+          <rect x="75" y="10" width="50" height="50" fill="#06b6d4" rx="5"/>
+          <!-- Eyes -->
+          <circle cx="85" cy="25" r="5" fill="#fff"/>
+          <circle cx="105" cy="25" r="5" fill="#fff"/>
+          <!-- Smile -->
+          <path d="M 85 35 Q 95 40 105 35" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Body lines (circuit) -->
+          <line x1="70" y1="80" x2="130" y2="80" stroke="#06b6d4" stroke-width="2"/>
+          <line x1="70" y1="100" x2="130" y2="100" stroke="#06b6d4" stroke-width="2"/>
+          <!-- Checkmark -->
+          <circle cx="100" cy="180" r="35" fill="#06b6d4" opacity="0.3"/>
+          <path d="M 80 180 L 95 195 L 115 170" stroke="#06b6d4" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2>✅ Our Solution</h2>
+        <ul>
+          <li>AI-powered document simplification</li>
+          <li>Fake news detection engine</li>
+          <li>Multilingual support (5+ languages)</li>
+          <li>Verified sources database</li>
+          <li>Trust-building transparency</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGET USERS -->
+<section class="section dark">
+  <div class="container">
+    <h2>👥 Who Benefits?</h2>
+    <div class="user-grid">
+      <div class="user-card card-animation">
+        <div class="user-icon icon-animated">👨‍🎓</div>
+        <h3>Students</h3>
+        <p>Understand scholarship policies & education schemes</p>
+        <div class="card-shine"></div>
+      </div>
+      <div class="user-card card-animation">
+        <div class="user-icon icon-animated">👨‍🌾</div>
+        <h3>Farmers</h3>
+        <p>Access subsidy info in native language</p>
+        <div class="card-shine"></div>
+      </div>
+      <div class="user-card card-animation">
+        <div class="user-icon icon-animated">🏢</div>
+        <h3>MSME Owners</h3>
+        <p>Compliance & policy made simple</p>
+        <div class="card-shine"></div>
+      </div>
+      <div class="user-card card-animation">
+        <div class="user-icon icon-animated">💼</div>
+        <h3>Job Aspirants</h3>
+        <p>Government job & scheme eligibility</p>
+        <div class="card-shine"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section id="features" class="section">
+  <div class="container">
+    <h2>🚀 CORE FEATURES</h2>
+    <div class="features-grid">
+      
+      <!-- Feature 1 -->
+      <div class="feature-card feature-fade">
+        <svg class="feature-icon-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="20" width="44" height="60" rx="3" fill="#4f46e5" opacity="0.9"/>
+          <line x1="35" y1="32" x2="65" y2="32" stroke="#fff" stroke-width="2" opacity="0.7"/>
+          <line x1="35" y1="44" x2="65" y2="44" stroke="#06b6d4" stroke-width="1.5" opacity="0.6"/>
+          <line x1="35" y1="54" x2="60" y2="54" stroke="#06b6d4" stroke-width="1.5" opacity="0.6"/>
+          <line x1="35" y1="64" x2="55" y2="64" stroke="#06b6d4" stroke-width="1.5" opacity="0.6"/>
+          <circle cx="70" cy="75" r="8" fill="#ff6b35" opacity="0.8"/>
+          <path d="M 68 73 L 70 76 L 72 73" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round" opacity="0.9"/>
+        </svg>
+        <h3>1️⃣ Document Simplifier</h3>
+        <p>Convert complex GRs, PDFs & legal documents into simple explanations</p>
+        <ul>
+          <li>✓ Extract key benefits</li>
+          <li>✓ Eligibility criteria</li>
+          <li>✓ Deadlines & rules</li>
+        </ul>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="feature-card feature-fade">
+        <svg class="feature-icon-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="35" cy="30" r="12" fill="#4f46e5" opacity="0.9"/>
+          <path d="M 33 28 L 35 32 L 37 28" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round" opacity="0.7"/>
+          <circle cx="65" cy="38" r="12" fill="#06b6d4" opacity="0.9"/>
+          <path d="M 67 36 L 65 40 L 63 36" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round" opacity="0.7"/>
+          <path d="M 20 65 L 40 50 L 40 70 Z" fill="#4f46e5" opacity="0.75"/>
+          <path d="M 80 65 L 60 50 L 60 70 Z" fill="#06b6d4" opacity="0.75"/>
+          <path d="M 35 55 L 50 55 L 50 80 Z" fill="#ff6b35" opacity="0.7"/>
+        </svg>
+        <h3>2️⃣ AI Governance Chatbot</h3>
+        <p>Ask any government-related question and get verified answers</p>
+        <ul>
+          <li>✓ Policy queries</li>
+          <li>✓ Scheme eligibility</li>
+          <li>✓ Application assistance</li>
+        </ul>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="feature-card feature-fade">
+        <svg class="feature-icon-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="35" cy="35" r="22" fill="none" stroke="#4f46e5" stroke-width="2.5" opacity="0.9"/>
+          <path d="M 52 52 L 70 70" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+          <path d="M 22 35 A 13 13 0 0 1 48 35" fill="#06b6d4" opacity="0.7"/>
+          <circle cx="25" cy="28" r="3" fill="#ff6b35" opacity="0.8"/>
+          <circle cx="45" cy="28" r="3" fill="#ff6b35" opacity="0.8"/>
+        </svg>
+        <h3>3️⃣ Fake News Detection</h3>
+        <p>Detect misinformation with AI-powered analysis</p>
+        <ul>
+          <li>✓ Fake ❌ Misleading ⚠️ Verified ✅</li>
+          <li>✓ Source credibility check</li>
+          <li>✓ Cross-verification</li>
+        </ul>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="feature-card feature-fade">
+        <svg class="feature-icon-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="28" r="8" fill="#06b6d4" opacity="0.9"/>
+          <line x1="50" y1="36" x2="50" y2="55" stroke="#4f46e5" stroke-width="3" opacity="0.85"/>
+          <path d="M 30 55 L 50 45 L 70 55" fill="#4f46e5" opacity="0.8"/>
+          <path d="M 35 55 L 45 70 M 65 55 L 55 70" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+          <path d="M 50 70 L 50 85" stroke="#ff6b35" stroke-width="2.5" opacity="0.7"/>
+        </svg>
+        <h3>4️⃣ Law Simplifier</h3>
+        <p>Understand legal concepts with real-life examples</p>
+        <ul>
+          <li>✓ IPC laws explained</li>
+          <li>✓ Citizen rights awareness</li>
+          <li>✓ Do's and Don'ts guide</li>
+        </ul>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="feature-card feature-fade">
+        <svg class="feature-icon-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="45" r="28" fill="#4f46e5" opacity="0.75"/>
+          <circle cx="50" cy="45" r="28" fill="none" stroke="#06b6d4" stroke-width="2.5" opacity="0.9"/>
+          <path d="M 22 45 A 28 28 0 0 0 78 45" fill="#06b6d4" opacity="0.6"/>
+          <circle cx="30" cy="30" r="4" fill="#fff" opacity="0.8"/>
+          <circle cx="70" cy="30" r="4" fill="#fff" opacity="0.8"/>
+          <line x1="22" y1="60" x2="78" y2="60" stroke="#ff6b35" stroke-width="2" opacity="0.7"/>
+        </svg>
+        <h3>5️⃣ Multilingual AI</h3>
+        <p>Access in your preferred language</p>
+        <ul>
+          <li>✓ English, Hindi, Marathi</li>
+          <li>✓ More coming soon</li>
+          <li>✓ Voice output (future)</li>
+        </ul>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="feature-card feature-fade">
+        <svg class="feature-icon-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 50 20 L 65 35 L 80 35 L 65 50 L 75 65 L 50 50 L 25 65 L 35 50 L 20 35 L 35 35 Z" fill="#06b6d4" opacity="0.9"/>
+          <rect x="22" y="70" width="56" height="18" rx="4" fill="#4f46e5" opacity="0.75"/>
+          <path d="M 35 78 L 45 85 L 65 72" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+        </svg>
+        <h3>6️⃣ Verified Sources</h3>
+        <p>Every answer backed by trusted sources</p>
+        <ul>
+          <li>✓ Source verification</li>
+          <li>✓ Confidence scores</li>
+          <li>✓ Trusted database match</li>
+        </ul>
+      </div>
+
+      <!-- Feature 7 -->
+      <div class="feature-card feature-fade">
+        <svg class="feature-icon-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="38" r="20" fill="#4f46e5" opacity="0.85"/>
+          <circle cx="40" cy="30" r="3.5" fill="#fff" opacity="0.8"/>
+          <circle cx="60" cy="30" r="3.5" fill="#fff" opacity="0.8"/>
+          <path d="M 42 48 Q 50 55 58 48" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+          <circle cx="30" cy="70" r="6" fill="#06b6d4" opacity="0.8"/>
+          <circle cx="50" cy="78" r="6" fill="#06b6d4" opacity="0.8"/>
+          <circle cx="70" cy="70" r="6" fill="#06b6d4" opacity="0.8"/>
+          <line x1="36" y1="68" x2="50" y2="75" stroke="#4f46e5" stroke-width="1.5" opacity="0.6"/>
+          <line x1="64" y1="68" x2="50" y2="75" stroke="#4f46e5" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+        <h3>7️⃣ RAG Knowledge Base</h3>
+        <p>AI-powered retrieval from verified documents</p>
+        <ul>
+          <li>✓ No hallucinations</li>
+          <li>✓ Government databases</li>
+          <li>✓ Legal information</li>
+        </ul>
+      </div>
+
+      <!-- Feature 8 -->
+      <div class="feature-card feature-fade">
+        <svg class="feature-icon-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="18" width="44" height="65" rx="5" fill="none" stroke="#4f46e5" stroke-width="2.5" opacity="0.9"/>
+          <rect x="32" y="24" width="36" height="20" rx="2" fill="#06b6d4" opacity="0.75"/>
+          <circle cx="50" cy="58" r="8" fill="#ff6b35" opacity="0.85"/>
+          <path d="M 50 62 L 50 75 M 44 70 L 56 70" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        </svg>
+        <h3>8️⃣ Multimodal Input</h3>
+        <p>Multiple ways to interact</p>
+        <ul>
+          <li>✓ PDF upload</li>
+          <li>✓ Text input</li>
+          <li>✓ Voice queries (future)</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE TOOLS SECTION -->
+<section id="tools" class="section dark">
+  <div class="container">
+    <h2>🛠️ INTERACTIVE TOOLS</h2>
+    
+    <!-- Tools Navigation -->
+    <div class="tool-nav">
+      <button class="tool-btn active" onclick="switchTool('chatbot')">💬 Ask AI</button>
+      <button class="tool-btn" onclick="switchTool('fakenews')">🛡️ Check News</button>
+      <button class="tool-btn" onclick="switchTool('law')">⚖️ Learn Law</button>
+      <button class="tool-btn" onclick="switchTool('language')">🌍 Translate</button>
+    </div>
+
+    <!-- TOOL 1: Chatbot -->
+    <div id="document" class="tool-content active">
+      <h3>📄 GR / Document Simplifier</h3>
+      <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+        <input type="file" id="docFile" accept=".txt,.pdf" style="padding: 10px; border: 2px solid #ddd; border-radius: 8px; flex: 1;">
+        <button class="btn btn-primary" onclick="uploadDocument()">Upload File</button>
+      </div>
+      <p style="text-align: center; color: #999; margin: 10px 0;">OR</p>
+      <textarea id="docInput" placeholder="Paste your government document text or rules here..."></textarea>
+      <button class="btn btn-primary" onclick="simplifyDocument()">Simplify Now</button>
+      <div id="docOutput" class="output"></div>
+    </div>
+
+    <!-- TOOL 1: Chatbot -->
+    <div id="chatbot" class="tool-content active">
+      <h3>💬 AI Governance Chatbot</h3>
+      <div style="margin-bottom: 15px; padding: 10px; background: #f0f4ff; border-radius: 6px; font-size: 13px; color: #666;">
+        <strong>💡 Try asking:</strong> "What is PM-KISAN?", "How to get Aadhar?", "Scholarship details", "RTI process", "MUDRA loan"
+      </div>
+      <div id="chatBox" class="chat-box">
+        <div class="chat-message bot">
+          <strong>SatyaSetu AI:</strong> Hello citizen! 👋 Ask me anything about government schemes, policies, and laws. Type your question below.
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask your question...">
+        <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <!-- TOOL 2: Fake News Detection -->
+    <div id="fakenews" class="tool-content">
+      <h3>🛡️ Fake News Detection Engine</h3>
+      <div style="margin-bottom: 15px; padding: 10px; background: #f0f4ff; border-radius: 6px; font-size: 13px; color: #666;">
+        <strong>⚡ Sample:</strong> "BREAKING: All citizens get 1 lakh rupees FREE!" or "New government announces..."
+      </div>
+      <textarea id="newsInput" placeholder="Paste the news or statement to verify..."></textarea>
+      <button class="btn btn-primary" onclick="detectFakeNews()">Analyze Now</button>
+      <div id="newsOutput" class="output"></div>
+    </div>
+
+    <!-- TOOL 3: Law Simplifier -->
+    <div id="law" class="tool-content">
+      <h3>⚖️ Law Simplifier</h3>
+      <div style="margin-bottom: 15px; padding: 10px; background: #f0f4ff; border-radius: 6px; font-size: 13px; color: #666;">
+        <strong>Examples:</strong> IPC 377 | RTI | CAA | POSH | Labor Code | Housing Act
+      </div>
+      <input type="text" id="lawInput" placeholder="Enter IPC section or law (e.g., IPC 377, RTI)">
+      <button class="btn btn-primary" onclick="simplifyLaw()">Explain</button>
+      <div id="lawOutput" class="output"></div>
+    </div>
+
+    <!-- TOOL 4: Language Translator -->
+    <div id="language" class="tool-content">
+      <h3>🌍 Multilingual Translator</h3>
+      <textarea id="langInput" placeholder="Enter text to translate..."></textarea>
+      <div style="display: flex; gap: 10px; margin: 15px 0;">
+        <select id="langSelect" style="flex: 1; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 15px;">
+          <option value="en">English 🌐</option>
+          <option value="hi">Hindi हिंदी</option>
+          <option value="mr">Marathi मराठी</option>
+          <option value="ta">Tamil தமிழ்</option>
+          <option value="te">Telugu తెలుగు</option>
+        </select>
+        <button class="btn btn-primary" onclick="translateText()">Translate</button>
+      </div>
+      <div id="langOutput" class="output"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ARCHITECTURE SECTION -->
+<section class="section">
+  <div class="container">
+    <h2>🏗️ SYSTEM ARCHITECTURE</h2>
+    
+    <!-- Architecture Diagram with SVG -->
+    <svg class="architecture-diagram" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+      <!-- Layer 1: User Interface -->
+      <rect x="150" y="20" width="300" height="60" fill="#4f46e5" opacity="0.8" rx="8"/>
+      <text x="300" y="55" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">📱 Layer 1: User Interface</text>
+      
+      <!-- Arrow -->
+      <line x1="300" y1="80" x2="300" y2="110" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5,5" opacity="0.6"/>
+      
+      <!-- Layer 2: Application Layer -->
+      <rect x="150" y="110" width="300" height="60" fill="#06b6d4" opacity="0.8" rx="8"/>
+      <text x="300" y="145" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">⚙️ Layer 2: Application Layer</text>
+      
+      <!-- Arrow -->
+      <line x1="300" y1="170" x2="300" y2="200" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5,5" opacity="0.6"/>
+      
+      <!-- Layer 3: AI Core -->
+      <rect x="150" y="200" width="300" height="60" fill="#ff6b35" opacity="0.8" rx="8"/>
+      <text x="300" y="235" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">🧠 Layer 3: AI Core Modules</text>
+      
+      <!-- Arrow -->
+      <line x1="300" y1="260" x2="300" y2="290" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5,5" opacity="0.6"/>
+      
+      <!-- Layer 4: Knowledge Base -->
+      <rect x="150" y="290" width="300" height="60" fill="#4f46e5" opacity="0.8" rx="8"/>
+      <text x="300" y="325" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">📚 Layer 4: Knowledge Base</text>
+      
+      <!-- Arrow -->
+      <line x1="300" y1="350" x2="300" y2="380" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5,5" opacity="0.6"/>
+      
+      <!-- Layer 5: Verified Output -->
+      <rect x="150" y="380" width="300" height="60" fill="#06b6d4" opacity="0.8" rx="8"/>
+      <text x="300" y="415" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">✅ Layer 5: Verified Output</text>
+    </svg>
+  </div>
+</section>
+
+<!-- AI MODULES SECTION -->
+<section class="section dark">
+  <div class="container">
+    <h2>🧠 AI MODULES (Technical)</h2>
+    <div class="modules-grid">
+      <div class="module">
+        <svg class="module-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="20" width="50" height="40" rx="4" fill="#4f46e5" opacity="0.8"/>
+          <line x1="20" y1="30" x2="60" y2="30" stroke="#06b6d4" stroke-width="1.5" opacity="0.6"/>
+          <line x1="20" y1="38" x2="60" y2="38" stroke="#06b6d4" stroke-width="1.5" opacity="0.6"/>
+          <line x1="20" y1="46" x2="50" y2="46" stroke="#06b6d4" stroke-width="1.5" opacity="0.6"/>
+          <path d="M 40 60 L 40 75 M 35 70 L 45 70" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        </svg>
+        <h4>1. Document Parsing Engine</h4>
+        <p>Extracts key clauses and structure from complex documents</p>
+      </div>
+      <div class="module">
+        <svg class="module-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="30" r="15" fill="#06b6d4" opacity="0.85"/>
+          <path d="M 35 25 L 40 35 L 45 25" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" opacity="0.8"/>
+          <rect x="20" y="55" width="40" height="20" rx="3" fill="#4f46e5" opacity="0.75"/>
+          <line x1="25" y1="62" x2="55" y2="62" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+          <line x1="25" y1="70" x2="55" y2="70" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+        <h4>2. LLM Simplification Model</h4>
+        <p>Converts complex language into simple terms</p>
+      </div>
+      <div class="module">
+        <svg class="module-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 40 20 L 55 35 L 70 35 L 55 50 L 65 65 L 40 50 L 15 65 L 25 50 L 10 35 L 25 35 Z" fill="#ff6b35" opacity="0.85"/>
+          <circle cx="25" cy="75" r="5" fill="#06b6d4" opacity="0.8"/>
+          <circle cx="55" cy="75" r="5" fill="#06b6d4" opacity="0.8"/>
+        </svg>
+        <h4>3. Fake News Classifier</h4>
+        <p>ML model trained on misinformation patterns</p>
+      </div>
+      <div class="module">
+        <svg class="module-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="25" cy="30" r="10" fill="#4f46e5" opacity="0.8"/>
+          <circle cx="55" cy="30" r="10" fill="#06b6d4" opacity="0.8"/>
+          <line x1="35" y1="30" x2="45" y2="30" stroke="#06b6d4" stroke-width="2.5" opacity="0.7"/>
+          <rect x="15" y="50" width="50" height="25" rx="4" fill="none" stroke="#4f46e5" stroke-width="2" opacity="0.75"/>
+          <circle cx="25" cy="62.5" r="3" fill="#06b6d4" opacity="0.8"/>
+          <circle cx="55" cy="62.5" r="3" fill="#06b6d4" opacity="0.8"/>
+        </svg>
+        <h4>4. Multilingual Engine</h4>
+        <p>Translation + localization layer</p>
+      </div>
+      <div class="module">
+        <svg class="module-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="8" fill="#06b6d4" opacity="0.9"/>
+          <circle cx="50" cy="30" r="8" fill="#06b6d4" opacity="0.9"/>
+          <circle cx="40" cy="50" r="8" fill="#06b6d4" opacity="0.9"/>
+          <line x1="30" y1="30" x2="40" y2="50" stroke="#4f46e5" stroke-width="2" opacity="0.7"/>
+          <line x1="50" y1="30" x2="40" y2="50" stroke="#4f46e5" stroke-width="2" opacity="0.7"/>
+          <line x1="30" y1="30" x2="50" y2="30" stroke="#4f46e5" stroke-width="2" opacity="0.7"/>
+          <rect x="15" y="65" width="50" height="12" rx="3" fill="#ff6b35" opacity="0.75"/>
+        </svg>
+        <h4>5. RAG Knowledge Retriever</h4>
+        <p>Pulls context from verified sources only</p>
+      </div>
+      <div class="module">
+        <svg class="module-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="40" height="50" rx="4" fill="none" stroke="#4f46e5" stroke-width="2.5" opacity="0.85"/>
+          <path d="M 40 30 L 40 50" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+          <circle cx="30" cy="40" r="4" fill="#06b6d4" opacity="0.8"/>
+          <circle cx="50" cy="40" r="4" fill="#06b6d4" opacity="0.8"/>
+          <circle cx="40" cy="60" r="6" fill="#ff6b35" opacity="0.8"/>
+          <path d="M 38 58 L 40 62 L 42 58" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <h4>6. Source Verification Module</h4>
+        <p>Cross-checks against trusted databases</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USP SECTION -->
+<section class="section">
+  <div class="container">
+    <h2>💎 WHY SATYASETU AI?</h2>
+    <div class="usp-grid">
+      <div class="usp-item">
+        <svg class="usp-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="35" fill="none" stroke="#4f46e5" stroke-width="2.5" opacity="0.8"/>
+          <path d="M 35 50 L 45 60 L 70 35" stroke="#06b6d4" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+          <circle cx="50" cy="85" r="8" fill="#ff6b35" opacity="0.7"/>
+          <path d="M 48 82 L 50 85 L 52 82" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <h3>🎯 Actionable Understanding</h3>
+        <p>Not just summaries - actual guidance you can use</p>
+      </div>
+      <div class="usp-item">
+        <svg class="usp-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="25" width="44" height="55" rx="5" fill="none" stroke="#4f46e5" stroke-width="2.5" opacity="0.85"/>
+          <path d="M 35 40 L 50 55 L 70 30" stroke="#06b6d4" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+          <line x1="35" y1="70" x2="65" y2="70" stroke="#ff6b35" stroke-width="2.5" opacity="0.7"/>
+        </svg>
+        <h3>🛡️ Combats Misinformation</h3>
+        <p>Fake news + governance combo in one platform</p>
+      </div>
+      <div class="usp-item">
+        <svg class="usp-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="45" r="28" fill="none" stroke="#06b6d4" stroke-width="2.5" opacity="0.85"/>
+          <path d="M 32 45 A 18 18 0 0 1 68 45" fill="#4f46e5" opacity="0.8"/>
+          <circle cx="30" cy="32" r="5" fill="#ff6b35" opacity="0.8"/>
+          <circle cx="70" cy="32" r="5" fill="#ff6b35" opacity="0.8"/>
+          <circle cx="50" cy="70" r="6" fill="#06b6d4" opacity="0.8"/>
+          <path d="M 45 72 L 50 78 L 55 72" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <h3>🌏 Bharat First</h3>
+        <p>Multilingual AI designed for India's diversity</p>
+      </div>
+      <div class="usp-item">
+        <svg class="usp-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 50 20 L 65 35 L 80 35 L 65 50 L 75 65 L 50 50 L 25 65 L 35 50 L 20 35 L 35 35 Z" fill="#06b6d4" opacity="0.9"/>
+          <circle cx="50" cy="78" r="7" fill="#4f46e5" opacity="0.8"/>
+          <circle cx="35" cy="78" r="6" fill="#ff6b35" opacity="0.7"/>
+          <circle cx="65" cy="78" r="6" fill="#ff6b35" opacity="0.7"/>
+        </svg>
+        <h3>✅ Verified Pipeline</h3>
+        <p>All information traceable to trusted sources</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT SECTION -->
+<section id="about" class="section dark">
+  <div class="container">
+    <h2>📈 SOCIAL IMPACT</h2>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <svg class="impact-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="8" fill="#06b6d4" opacity="0.9"/>
+          <circle cx="70" cy="30" r="8" fill="#06b6d4" opacity="0.9"/>
+          <circle cx="50" cy="60" r="8" fill="#06b6d4" opacity="0.9"/>
+          <line x1="30" y1="30" x2="50" y2="60" stroke="#06b6d4" stroke-width="2" opacity="0.7"/>
+          <line x1="70" y1="30" x2="50" y2="60" stroke="#06b6d4" stroke-width="2" opacity="0.7"/>
+          <line x1="30" y1="30" x2="70" y2="30" stroke="#06b6d4" stroke-width="2" opacity="0.7"/>
+        </svg>
+        <h3>🌾 Rural Awareness</h3>
+        <p>Reaches farmers and rural citizens with government schemes</p>
+      </div>
+      <div class="impact-card">
+        <svg class="impact-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="40" r="25" fill="none" stroke="#06b6d4" stroke-width="2" opacity="0.8"/>
+          <path d="M 50 20 L 75 40 L 50 60 L 25 40 Z" fill="#06b6d4" opacity="0.7"/>
+          <path d="M 30 70 L 70 70" stroke="#06b6d4" stroke-width="2" opacity="0.7"/>
+          <circle cx="35" cy="80" r="4" fill="#06b6d4" opacity="0.8"/>
+          <circle cx="65" cy="80" r="4" fill="#06b6d4" opacity="0.8"/>
+        </svg>
+        <h3>🛡️ Misinformation Control</h3>
+        <p>Reduces fake news panic and confusion</p>
+      </div>
+      <div class="impact-card">
+        <svg class="impact-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="60" height="60" fill="none" stroke="#06b6d4" stroke-width="2" rx="5"/>
+          <line x1="20" y1="40" x2="80" y2="40" stroke="#06b6d4" stroke-width="1.5" opacity="0.6"/>
+          <line x1="20" y1="60" x2="80" y2="60" stroke="#06b6d4" stroke-width="1.5" opacity="0.6"/>
+          <circle cx="35" cy="50" r="3" fill="#06b6d4" opacity="0.9"/>
+          <circle cx="65" cy="50" r="3" fill="#06b6d4" opacity="0.9"/>
+        </svg>
+        <h3>🇮🇳 Digital India Support</h3>
+        <p>Advances government's digital literacy mission</p>
+      </div>
+      <div class="impact-card">
+        <svg class="impact-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 50 20 L 65 35 L 80 35 L 65 50 L 75 65 L 50 50 L 25 65 L 35 50 L 20 35 L 35 35 Z" fill="#06b6d4" opacity="0.8"/>
+          <circle cx="50" cy="80" r="6" fill="#06b6d4" opacity="0.7"/>
+        </svg>
+        <h3>📊 Civic Literacy Boost</h3>
+        <p>Improves governance understanding across all sections</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE ROADMAP -->
+<section class="section">
+  <div class="container">
+    <h2>🔮 FUTURE FEATURES</h2>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <span class="phase">Coming Soon:</span>
+        <p>WhatsApp Integration • Voice Assistant • Real-time Policy Alerts</p>
+      </div>
+      <div class="roadmap-item">
+        <span class="phase">Mid-Scale:</span>
+        <p>State-level deployment • AI Compliance Assistant • Mobile App</p>
+      </div>
+      <div class="roadmap-item">
+        <span class="phase">Scale:</span>
+        <p>National governance AI platform • Government partnership</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ONE-LINE SUMMARY -->
+<section class="section dark highlight">
+  <div class="container">
+    <h2>🏆 ONE-LINE SUMMARY</h2>
+    <p style="font-size: 18px; font-weight: bold; color: #06b6d4;">
+      SatyaSetu AI is a multilingual AI-powered governance platform that simplifies government information, 
+      detects misinformation, and delivers verified insights for every citizen of Bharat. 🇮🇳
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <h4>SatyaSetu AI</h4>
+        <p>Bridging Truth and Governance with AI</p>
+      </div>
+
+      <div>
+        <h4>Our Mission</h4>
+        <p>Make government information understandable, verified, and accessible for every citizen of Bharat.</p>
+      </div>
+    </div>
+    <hr>
+    <p style="text-align: center; margin-top: 20px;">
+      Built for Hackathons • AI for Bharat 🇮🇳 | © 2026 SatyaSetu AI
+    </p>
+  </div>
+</footer>
+
+<!-- Simple Google Sign-In without Firebase SDK (REST API approach) -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<script src="script.js"></script>
+
+<script>
+  // Initialize Google Sign-In
+  window.onload = function () {
+    google.accounts.id.initialize({
+      client_id: '875711830326-sjaill9li4mk4bcqfidumuq97d79ekvo.apps.googleusercontent.com',
+      callback: handleCredentialResponse
+    });
+    google.accounts.id.renderButton(
+      document.getElementById('googleSignInBtn'),
+      { theme: 'outline', size: 'large' }
+    );
+  };
+
+  function handleCredentialResponse(response) {
+    console.log('✅ Google Sign-In successful!');
+    // Decode JWT token to get user info
+    const base64Url = response.credential.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const jsonPayload = decodeURIComponent(atob(base64).split('').map((c) => {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+    
+    const userInfo = JSON.parse(jsonPayload);
+    console.log('User:', userInfo);
+    
+    // Update UI
+    document.getElementById('googleSignInBtn').style.display = 'none';
+    const userProfile = document.getElementById('userProfile');
+    if (userProfile) {
+      userProfile.style.display = 'flex';
+      document.getElementById('userPhoto').src = userInfo.picture;
+      document.getElementById('userName').textContent = userInfo.name;
+    }
+  }
+</script>
+
+</body>
+</html>
