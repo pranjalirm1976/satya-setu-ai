@@ -31,6 +31,35 @@
   <i class="fas fa-chevron-up"></i>
 </button>
 
+<!-- BOTTOM NAVIGATION (MOBILE) -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-items">
+    <a href="#home" class="bottom-nav-item active" data-section="home">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="#features" class="bottom-nav-item" data-section="features">
+      <i class="fas fa-star"></i>
+      <span>Features</span>
+    </a>
+    <a href="#tools" class="bottom-nav-item" data-section="tools">
+      <i class="fas fa-tools"></i>
+      <span>Tools</span>
+    </a>
+    <a href="#impact" class="bottom-nav-item" data-section="impact">
+      <i class="fas fa-chart-line"></i>
+      <span>Impact</span>
+    </a>
+    <a href="#about" class="bottom-nav-item" data-section="about">
+      <i class="fas fa-map"></i>
+      <span>About</span>
+    </a>
+  </div>
+</nav>
+
+<!-- NAV OVERLAY -->
+<div class="nav-overlay" id="navOverlay"></div>
+
 <!-- NAVIGATION -->
 <nav class="navbar" id="navbar">
   <div class="container nav-container">
@@ -204,6 +233,7 @@
       <p class="section-desc">Every tool designed to make governance accessible</p>
     </div>
     <div class="features-grid">
+      <!-- Swipe on mobile -->
       <div class="feature-card reveal-up" style="--delay: 0s">
         <div class="feature-icon-wrap"><i class="fas fa-file-alt"></i></div>
         <h3>Document Simplifier</h3>
@@ -253,6 +283,7 @@
         <ul class="feature-tags"><li>Text</li><li>File Upload</li><li>Voice Soon</li></ul>
       </div>
     </div>
+    <div class="swipe-hint"><i class="fas fa-hand-pointer"></i> Swipe to explore more features</div>
   </div>
 </section>
 

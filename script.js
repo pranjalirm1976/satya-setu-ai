@@ -58,13 +58,32 @@ window.addEventListener('scroll', () => {
 function toggleMobileMenu() {
   const navLinks = document.getElementById('navLinks');
   const hamburger = document.getElementById('hamburger');
+  const overlay = document.getElementById('navOverlay');
+  const isOpen = navLinks && navLinks.classList.contains('open');
   if (navLinks) navLinks.classList.toggle('open');
   if (hamburger) hamburger.classList.toggle('active');
+  if (overlay) {
+    if (isOpen) { overlay.classList.remove('visible'); }
+    else { overlay.classList.add('visible'); }
+  }
+  // Prevent body scroll when menu open
+  document.body.style.overflow = isOpen ? '' : 'hidden';
+}
+
+function closeMobileMenu() {
+  const navLinks = document.getElementById('navLinks');
+  const hamburger = document.getElementById('hamburger');
+  const overlay = document.getElementById('navOverlay');
+  if (navLinks) navLinks.classList.remove('open');
+  if (hamburger) hamburger.classList.remove('active');
+  if (overlay) overlay.classList.remove('visible');
+  document.body.style.overflow = '';
 }
 
 function updateActiveNav() {
   const sections = document.querySelectorAll('section[id], header[id]');
   const navLinks = document.querySelectorAll('.nav-link');
+  const bottomNavItems = document.querySelectorAll('.bottom-nav-item');
   let current = '';
   sections.forEach(section => {
     const sectionTop = section.offsetTop - 100;
@@ -74,15 +93,20 @@ function updateActiveNav() {
     link.classList.remove('active');
     if (link.getAttribute('href') === '#' + current) link.classList.add('active');
   });
+  // Update bottom nav
+  bottomNavItems.forEach(item => {
+    item.classList.remove('active');
+    if (item.getAttribute('data-section') === current) item.classList.add('active');
+  });
 }
 
-// Close mobile menu on link click
+// Close mobile menu on link click or overlay click
 document.addEventListener('click', (e) => {
   if (e.target.classList.contains('nav-link') || e.target.closest('.nav-link')) {
-    const navLinks = document.getElementById('navLinks');
-    const hamburger = document.getElementById('hamburger');
-    if (navLinks) navLinks.classList.remove('open');
-    if (hamburger) hamburger.classList.remove('active');
+    closeMobileMenu();
+  }
+  if (e.target.id === 'navOverlay') {
+    closeMobileMenu();
   }
 });
 
@@ -652,14 +676,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Smooth scroll for all anchor links
+  // Smooth scroll for all anchor links (including bottom nav)
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      const href = this.getAttribute('href');
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = window.innerWidth <= 768 ? 60 : 70;
+        const y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
     });
   });
 
-  console.log('%c SatyaSetu AI v3.0 - World-Class Edition', 'color: #06b6d4; font-size: 18px; font-weight: bold; background: #0f172a; padding: 10px 20px; border-radius: 8px;');
-  console.log('%c All 5 Tools Active | Made with love for Bharat', 'color: #10b981; font-size: 12px;');
+  // Mobile tool swipe support
+  initToolSwipe();
+
+  console.log('%c SatyaSetu AI v3.1 - World-Class Mobile Edition', 'color: #06b6d4; font-size: 18px; font-weight: bold; background: #0f172a; padding: 10px 20px; border-radius: 8px;');
+  console.log('%c All 5 Tools Active | Mobile First | Made with love for Bharat', 'color: #10b981; font-size: 12px;');
 });
+
+// ========== MOBILE TOOL SWIPE ==========
+function initToolSwipe() {
+  const toolPanels = document.querySelector('.tool-panels');
+  if (!toolPanels || window.innerWidth > 768) return;
+
+  const toolIds = ['chatbot', 'fakenews', 'document', 'law', 'language'];
+  let startX = 0, startY = 0, distX = 0;
+
+  toolPanels.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  toolPanels.addEventListener('touchend', (e) => {
+    distX = e.changedTouches[0].clientX - startX;
+    const distY = Math.abs(e.changedTouches[0].clientY - startY);
+
+    // Only horizontal swipe, not vertical scroll
+    if (Math.abs(distX) > 60 && distY < 80) {
+      const activePanel = document.querySelector('.tool-content.active');
+      if (!activePanel) return;
+      const currentIdx = toolIds.indexOf(activePanel.id);
+      let nextIdx;
+
+      if (distX < 0) { // Swipe left => next tool
+        nextIdx = (currentIdx + 1) % toolIds.length;
+      } else { // Swipe right => previous tool
+        nextIdx = (currentIdx - 1 + toolIds.length) % toolIds.length;
+      }
+
+      const nextBtn = document.querySelector(`.tool-btn[data-tool="${toolIds[nextIdx]}"]`);
+      switchTool(toolIds[nextIdx], nextBtn);
+
+      // Scroll the tool nav to show active button
+      if (nextBtn) nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  }, { passive: true });
+}
