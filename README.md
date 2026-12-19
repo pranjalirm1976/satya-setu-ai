@@ -43,7 +43,7 @@ AI_Bureaucracy_Website/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/satya-setu-ai.git
+   git clone https://github.com/pranjalirm1976/satya-setu-ai.git
    cd satya-setu-ai
    ```
 
